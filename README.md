@@ -11,7 +11,7 @@ Oracle 23ai Free (Docker, localhost:1521/FREEPDB1)
 
 ## Prerequisites
 - Windows with Docker Desktop (running) and PowerShell
-- A Fabric workspace on Trial/Premium/Fabric capacity in the tenant `MngEnvMCAP241939.onmicrosoft.com` (sign in as `sralaval@MngEnvMCAP241939.onmicrosoft.com`)
+- A Fabric workspace on Trial/Premium/Fabric capacity that you can sign in to with your own Microsoft Entra (work or school) account
 - Admin rights to install the on-premises data gateway (version 3000.282.5 or later)
 
 ## Contents
@@ -41,16 +41,16 @@ Credentials (demo only): `sys / DemoSys#2026`, `fabric_mirror / FabricMirror#202
 
 ## Step 2 – Install the on-premises data gateway
 1. Download from https://aka.ms/opdg and install (standard mode).
-2. Sign in as `sralaval@MngEnvMCAP241939.onmicrosoft.com`, register a new gateway (e.g. `oracle-demo-gw`).
+2. Sign in with the same Microsoft Entra account you use for your Fabric workspace, then register a new gateway (e.g. `oracle-demo-gw`).
 3. Confirm the gateway shows **Online** in Fabric → ⚙ Settings → *Manage connections and gateways* → *On-premises data gateways* tab.
 
 ## Step 2b – Install the Oracle ODP.NET managed driver on the gateway machine (required)
 Without it, the connection test fails with: `Cannot load managed ODP.NET driver ... Unable to find the requested .Net Framework Data Provider`.
 
-1. Download **64-bit ODAC Xcopy** (e.g. `ODAC19.32Xcopy_x64.zip`) from https://www.oracle.com/database/technologies/net-downloads.html (free Oracle account needed) and unzip to a short path, e.g. `C:\Srini\oracle\odac`.
+1. Download **64-bit ODAC Xcopy** (e.g. `ODAC19.32Xcopy_x64.zip`) from https://www.oracle.com/database/technologies/net-downloads.html (free Oracle account needed) and unzip to a short path, e.g. `C:\oracle\odac-xcopy`.
 2. In an **admin** Command Prompt, install the **managed** driver (`odpm`). Do not use `odp.net4`; that is the unmanaged driver and does not fix the error:
    ```cmd
-   cd /d C:\Srini\oracle\odac
+   cd /d C:\oracle\odac-xcopy
    install.bat odpm C:\oracle\odac odac true true
    ```
    Arguments: component, Oracle home path, Oracle home name, install dependents, machine-wide configuration (registers the driver in `machine.config`/GAC).
