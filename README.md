@@ -10,7 +10,8 @@ Oracle 23ai Free (Docker, localhost:1521/FREEPDB1)
 > Presenting to a customer? Build the environment below, then follow [DEMO-SCRIPT.md](DEMO-SCRIPT.md) (checklist, talk track, live steps, fallback fixes).
 
 ## Prerequisites
-- Windows with Docker Desktop (running) and PowerShell
+- Windows with PowerShell and **Docker Desktop installed and running**. The demo Oracle database runs in a Docker container (`gvenzl/oracle-free:23-slim`, Oracle Database 23ai Free), so no local Oracle installation is needed. Check with `docker version` and `docker ps`.
+- The Oracle container image (~2 GB download on first start), about 4 GB free RAM for Docker, and port `1521` free on the machine. The same machine runs the data gateway and reaches Oracle at `localhost:1521`.
 - A Fabric workspace on Trial/Premium/Fabric capacity that you can sign in to with your own Microsoft Entra (work or school) account
 - Admin rights to install the on-premises data gateway (version 3000.282.5 or later)
 
