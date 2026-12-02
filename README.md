@@ -15,6 +15,40 @@ Oracle 23ai Free (Docker, localhost:1521/FREEPDB1)
 - A Fabric workspace on Trial/Premium/Fabric capacity that you can sign in to with your own Microsoft Entra (work or school) account
 - Admin rights to install the on-premises data gateway (version 3000.282.5 or later)
 
+### Prerequisite: Oracle database in a Docker container
+Skip any step you've already done.
+
+1. **Install Docker Desktop** (WSL 2 backend). Download from https://www.docker.com/products/docker-desktop/ or run in an admin PowerShell:
+   ```powershell
+   winget install -e --id Docker.DockerDesktop
+   ```
+   Restart if prompted, start Docker Desktop, and wait until it reports *Engine running*. Verify:
+   ```powershell
+   docker version
+   docker run --rm hello-world
+   ```
+2. **Get this repo** and open a PowerShell window in it:
+   ```powershell
+   git clone https://github.com/salavala/fabric-mirroring-for-oracle-databases.git
+   cd fabric-mirroring-for-oracle-databases
+   ```
+   (Or download the ZIP from GitHub and extract it.) If the repo is private, you need access to it first.
+3. **Pull the Oracle image** (optional, it also downloads on first start):
+   ```powershell
+   docker pull gvenzl/oracle-free:23-slim
+   ```
+4. **Start the Oracle container.** [Step 1](#step-1--build-the-oracle-environment) does this and the rest of the database setup for you with `.\scripts\setup-oracle.ps1`. To start only the container:
+   ```powershell
+   docker compose up -d
+   docker ps    # oracle-mirror-demo should show (healthy) after a few minutes
+   ```
+   It publishes port 1521 and keeps data in the `oracle-data` Docker volume.
+5. **Check you can connect:**
+   ```powershell
+   'select banner from v$version;' | docker exec -i oracle-mirror-demo sqlplus -s '/ as sysdba'
+   ```
+   The banner should read `Oracle ... Database ... Free` (the 23-slim image currently reports Oracle AI Database 26ai Free, release 23.x).
+
 ## Contents
 | Path | Purpose |
 |---|---|
