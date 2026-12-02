@@ -1,0 +1,20 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: oracle-mirror-demo
+    ports:
+      - "1521:1521"
+    environment:
+      # Demo-only credentials. Override by exporting ORACLE_PASSWORD before `docker compose up`.
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-DemoSys#2026}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  oracle-data:
